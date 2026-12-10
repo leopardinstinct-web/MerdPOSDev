@@ -231,3 +231,13 @@ november_mx_rt_completed_20261102:
   exclusions: "RT Holiday Red duplicates merged stock 1+2=3; no-ceiling discontinued AUTO and ineligible/unmatched excluded; owner-selected Ranch Menthol Burst MX qty 1"
   windows_zip: "C:/Users/Imran/Downloads/MERDPOS_November_2026_New_Orders/MERDPOS_Nov2026_Approved_MX_RT_PDF_XLSX.zip"
   next_action: "Owner reviews current quantities; no supplier send was initiated."
+
+source_switch_20261210:
+  branch: fix/alpha-tobacco-product-list
+  base_sha: a1f753ae4685d1ee909f094172940e9a6ceb36db
+  status: CODED
+  source: "Tobacco Product List, Inventory gid 1550236204"
+  mapping: "Tobacco=AUTO; Lighters and Tobacco Accessories=MANUAL; MX/ET/DT/RT map to MX/EX/DX/RX ceilings; blanks=0; Check ignored; all 3 code aliases are unit identifiers"
+  preserved: "No migration; historical records and nonempty drafts retained; no payroll or Beta runtime change"
+  preflight: "Namecheap actual PHP CSV parser returned 308 products for all stores, 228 AUTO, 80 MANUAL, positive ceilings 30/35/35/41 and zero invalid. Four runtime files match base SHA. Local PHP/JS lint and fixture tests passed."
+  blocker: "Await canonical release merge and production verification; server CSV read confirmed."

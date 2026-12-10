@@ -3,30 +3,30 @@ declare(strict_types=1);
 require_once __DIR__ . '/sheets.php';
 
 /**
- * Inventory DBA remains the only catalogue authority. Reuse the existing
+ * Tobacco Product List is the sole new-order catalogue authority. Reuse the existing
  * read/parse CSV transport without changing timesheet SPREADSHEET_ID.
  */
-const ORDER_INVENTORY_SPREADSHEET_ID = '1SBgewVkpcEOe7yf8E4FSBRoArr6vJfX_vuxCZ60Mw08';
+const ORDER_INVENTORY_SPREADSHEET_ID = '14WK0DF8zWMMimq7GNSy_krGG7HuG_yaEXovNBXCbk7Q';
 const ORDER_INVENTORY_TTL = 180;
-const ORDER_INVENTORY_SHEET_GID = 0; // Inventory tab, verified from Google Sheets metadata.
+const ORDER_INVENTORY_SHEET_GID = 1550236204; // Inventory tab, verified from Google Sheets metadata.
 
 function order_inventory_csv(): array
 {
-    $cache = sys_get_temp_dir() . '/merd_alpha_inventory_full_export_v2_' . sha1(ORDER_INVENTORY_SPREADSHEET_ID) . '.csv';
+    $cache = sys_get_temp_dir() . '/merd_alpha_tobacco_product_list_v1_' . sha1(ORDER_INVENTORY_SPREADSHEET_ID) . '.csv';
     $csv = false;
     if (is_file($cache) && (time() - (int)filemtime($cache)) < ORDER_INVENTORY_TTL) {
         $csv = file_get_contents($cache);
     }
     if ($csv === false) {
-        // GViz only exposes the currently filtered 82 product rows on this workbook,
-        // omitting MANUAL accessories. The canonical Inventory tab's full CSV
-        // export returns all 728 rows, including AUTO and MANUAL products.
+        // Use the full tab CSV export, not the filtered GViz view.
         $url = 'https://docs.google.com/spreadsheets/d/' . rawurlencode(ORDER_INVENTORY_SPREADSHEET_ID)
             . '/export?format=csv&gid=' . ORDER_INVENTORY_SHEET_GID;
         $csv = fetch_url($url);
         if (stripos($csv, '<html') !== false || strlen($csv) < 500) {
-            throw new RuntimeException('Inventory DBA did not return a valid CSV export.');
+            throw new RuntimeException('Tobacco Product List did not return a valid CSV export.');
         }
+        // Validate the complete schema before replacing the cache.
+        order_inventory_parse($csv);
         $tmp = $cache . '.' . bin2hex(random_bytes(6));
         if (file_put_contents($tmp, $csv, LOCK_EX) !== false) {
             @rename($tmp, $cache);
@@ -34,40 +34,50 @@ function order_inventory_csv(): array
             @unlink($tmp);
         }
     }
+    return order_inventory_parse($csv);
+}
+
+function order_inventory_parse(string $csv): array
+{
     $parsed = parse_csv_string($csv);
-    $required = [
-        'Category','Name','Code_1','Code_2','Code_3',
-        'Code_Box_1','Code_Box_2','Code_Box_3',
-        'MX_Ceilings','ET_Ceilings','DT_Ceilings','RT_Ceilings',
-        'Packaging','TobaccoOrder'
-    ];
+    $required = ['Category','Name','Code_1','Code_2','Code_3',
+        'MX_Ceilings','EX_Ceilings','DX_Ceilings','RX_Ceilings'];
     foreach ($required as $column) {
         if (!in_array($column, $parsed['headers'], true)) {
-            throw new RuntimeException('Inventory DBA missing required column: ' . $column);
+            throw new RuntimeException('Tobacco Product List missing required column: ' . $column);
         }
     }
-    // A public CSV feed must never silently omit the MANUAL catalogue.
-    // These are conservative minimums, not assumptions about fixed row counts.
-    $eligible=['AUTO'=>0,'MANUAL'=>0];
+    $eligible = ['Tobacco'=>0, 'Tobacco Accessories'=>0, 'Lighters'=>0];
     foreach ($parsed['rows'] as $row) {
-        $type=strtoupper(trim((string)($row['TobaccoOrder'] ?? '')));
-        if (isset($eligible[$type])) $eligible[$type]++;
+        $category = trim((string)($row['Category'] ?? ''));
+        if (isset($eligible[$category]) && trim((string)($row['Name'] ?? '')) !== '') $eligible[$category]++;
     }
-    if (count($parsed['rows']) < 100 || $eligible['AUTO'] === 0 || $eligible['MANUAL'] === 0) {
-        throw new RuntimeException('Inventory DBA export is incomplete; refusing tobacco order catalogue.');
+    if (count($parsed['rows']) < 100 || min($eligible) === 0) {
+        throw new RuntimeException('Tobacco Product List export is incomplete; refusing order catalogue.');
     }
     return $parsed['rows'];
 }
 
 function order_catalog(string $store): array
 {
-    if (!in_array($store, ['MX','ET','DT','RT'], true)) {
+    return order_catalog_from_rows($store, order_inventory_csv());
+}
+
+function order_catalog_from_rows(string $store, array $rows): array
+{
+    $columns = ['MX'=>'MX_Ceilings','ET'=>'EX_Ceilings','DT'=>'DX_Ceilings','RT'=>'RX_Ceilings'];
+    if (!isset($columns[$store])) {
         throw new InvalidArgumentException('Unknown store.');
     }
     $products = [];
-    foreach (order_inventory_csv() as $row) {
-        $type = strtoupper(trim((string)($row['TobaccoOrder'] ?? '')));
-        if ($type !== 'AUTO' && $type !== 'MANUAL') continue;
+    foreach ($rows as $row) {
+        $category = trim((string)($row['Category'] ?? ''));
+        $type = match ($category) {
+            'Tobacco' => 'AUTO',
+            'Lighters', 'Tobacco Accessories' => 'MANUAL',
+            default => null
+        };
+        if ($type === null) continue;
         $name = trim((string)($row['Name'] ?? ''));
         if ($name === '') continue;
         $unit = []; $box = [];
@@ -75,21 +85,14 @@ function order_catalog(string $store): array
             $v = trim((string)($row[$key] ?? ''));
             if ($v !== '') $unit[] = $v;
         }
-        foreach (['Code_Box_1','Code_Box_2','Code_Box_3'] as $key) {
-            $v = trim((string)($row[$key] ?? ''));
-            if ($v !== '') $box[] = $v;
-        }
-        $ceilingRaw = trim((string)($row[$store . '_Ceilings'] ?? ''));
-        $ceiling = ($ceilingRaw !== '' && ctype_digit($ceilingRaw))
-            ? (int)$ceilingRaw : null;
-        $packRaw = trim((string)($row['Packaging'] ?? ''));
-        $packaging = ($packRaw !== '' && ctype_digit($packRaw) && (int)$packRaw > 0)
-            ? (int)$packRaw : null;
-        $category = trim((string)($row['Category'] ?? ''));
+        // The new sheet has unit aliases only; no carton codes or packaging factors.
+        $ceilingRaw = trim((string)($row[$columns[$store]] ?? ''));
+        $ceiling = $ceilingRaw === '' ? 0 : (ctype_digit($ceilingRaw) ? (int)$ceilingRaw : null);
+        $packaging = null;
         $id = substr(hash('sha256', implode("\x1f", [$category, $name, $type, ...$unit, ...$box])), 0, 24);
         // Duplicate catalogue rows must not be silently merged.
         if (isset($products[$id])) {
-            throw new RuntimeException('Duplicate product identity in Inventory DBA: ' . $name);
+            throw new RuntimeException('Duplicate product identity in Tobacco Product List: ' . $name);
         }
         $products[$id] = [
             'id' => $id,
@@ -119,7 +122,7 @@ function order_barcode_match(array $catalog, string $barcode, string $type): arr
     }
     if (count($matches) !== 1) {
         throw new InvalidArgumentException(count($matches) === 0
-            ? 'Barcode not found among eligible Inventory DBA products.'
+            ? 'Barcode not found among eligible catalogue products.'
             : 'Barcode matches multiple catalogue entries. Select the product by name instead.');
     }
     if ($matches[0]['product']['type'] !== $type) {

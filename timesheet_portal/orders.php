@@ -90,7 +90,7 @@ if (!is_string($selectedStore) || !array_key_exists($selectedStore, $stores)) {
     </section>
 
     <?php if ($selectedStore !== null): ?>
-    <p id="countLoading" class="order-notice">Loading Inventory DBA catalogue…</p>
+    <p id="countLoading" class="order-notice">Loading Tobacco Product List catalogue…</p>
     <section id="countWorkspace" class="order-workspace" data-store="<?= htmlspecialchars($selectedStore, ENT_QUOTES, 'UTF-8') ?>" data-editing="<?= isset($_SESSION['order_draft_edit'][$selectedStore]) ? '1' : '' ?>" data-csrf="<?= htmlspecialchars($_SESSION['order_store_csrf'], ENT_QUOTES, 'UTF-8') ?>" hidden>
       <div class="order-metrics" aria-label="Order calculation summary">
         <div class="order-metric"><span>Cigarettes counted</span><strong id="countedProducts">0</strong></div>
@@ -149,7 +149,7 @@ if (!is_string($selectedStore) || !array_key_exists($selectedStore, $stores)) {
         <p class="orders-note">Designed from the Manual Order workbook. This is the same four-column layout SUPER reviews and receives as an approved PDF. Changing a stock count or accessory quantity immediately recalculates this sheet.</p>
         <p id="manualOrderScrollHint" class="orders-note">On a narrow screen, swipe across the table to see all columns.</p>
         <div id="manualOrderPreview" aria-live="polite" aria-label="Live order sheet"></div>
-        <p class="orders-note">Missing Inventory DBA ceilings are excluded. This does not place a supplier order or modify Inventory DBA.</p>
+        <p class="orders-note">Blank ceilings mean zero (not stocked at this store). Invalid ceilings are excluded. This does not place a supplier order or modify the product sheet.</p>
         <?php if (!empty($user['is_super']) && empty($_SESSION['order_draft_edit'][$selectedStore])): ?>
           <label class="order-test-option"><input id="testOrder" type="checkbox" value="1"> QA TEST ORDER — not for supplier</label>
         <?php endif; ?>
@@ -186,7 +186,7 @@ if (!is_string($selectedStore) || !array_key_exists($selectedStore, $stores)) {
   <script src="assets/order_workflow.js?v=20261028alpha4" defer></script>
   <?php if ($selectedStore !== null): ?>
     <script src="assets/vendor/html5-qrcode.min.js?v=2.3.8"></script>
-    <script src="assets/orders.js?v=20261028alpha4" defer></script>
+    <script src="assets/orders.js?v=20261210source1" defer></script>
   <?php endif; ?>
 
   <script>

@@ -1,4 +1,4 @@
-"""Read-only Inventory DBA / session-only order draft acceptance smoke.
+"""Read-only Tobacco Product List / session-only order draft acceptance smoke.
 Runs local PHP server; writes nothing to Google Sheets, Drive or production.
 Usage: python tests/order_alpha_smoke.py (from any directory), requires php84 and Internet.
 """
@@ -50,7 +50,7 @@ def main():
             code,_=req("orders.php",{"csrf_token":token,"store_code":"MX"})
             check(code==200,"store selection redirect followed")
             code,data=req("api/order_count.php")
-            check(code==200,"Inventory DBA CSV catalogue loaded")
+            check(code==200,"Tobacco Product List CSV catalogue loaded")
             payload=json.loads(data); products=payload["products"]
             captured=payload['catalogue_captured_at']
             auto={p["name"]:p for p in products if p["type"]=="AUTO"}
@@ -60,7 +60,7 @@ def main():
             cigarettes=auto["B & H 20's (Classic, Blue)"]
             check(cigarettes["ceiling"]==4 and cigarettes["count"]==0 and cigarettes["order_quantity"]==4,"MX ceiling and unscanned-as-zero")
             lighter=manual["BIC Plain Big"]
-            check("070330600065" in lighter["unit_barcodes"],"leading zero preserved in barcode")
+            check("70330600065" in lighter["unit_barcodes"],"authoritative barcode retained exactly")
             def post(data):
                 c,raw=req("api/order_count.php",{"csrf_token":token,**data})
                 try:body=json.loads(raw)
@@ -81,8 +81,8 @@ def main():
             code,p=post({"type":"AUTO","action":"remove","product_id":cigarettes["id"]})
             hit=next(x for x in p["products"] if x["id"]==cigarettes["id"])
             check(hit["count"]==0 and hit["order_quantity"]==4,"reset reverts to zero unscanned")
-            code,p=post({"type":"MANUAL","action":"scan","barcode":"070330600065"})
-            code,p=post({"type":"MANUAL","action":"scan","barcode":"070330600065"})
+            code,p=post({"type":"MANUAL","action":"scan","barcode":"70330600065"})
+            code,p=post({"type":"MANUAL","action":"scan","barcode":"70330600065"})
             hit=next(x for x in p["products"] if x["id"]==lighter["id"])
             check(hit["count"]==2 and hit["order_quantity"]==2,"accessory quantity increments")
             code,_=post({"type":"AUTO","action":"scan","barcode":"8901111046234"})
@@ -99,7 +99,7 @@ def main():
             req("orders.php",{"csrf_token":token,"store_code":"RT"})
             code,raw=req("api/order_count.php")
             hit=next(x for x in json.loads(raw)["products"] if x["id"]==cigarettes["id"])
-            check(hit["ceiling"]==16 and hit["count"]==0 and hit["order_quantity"]==16,"RT ceiling and isolated store draft")
+            check(hit["ceiling"]==14 and hit["count"]==0 and hit["order_quantity"]==14,"RT ceiling and isolated store draft")
             print("RESULT ALL PASS",flush=True)
         finally:
             server.terminate()

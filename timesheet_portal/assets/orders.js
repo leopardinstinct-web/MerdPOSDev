@@ -1,4 +1,4 @@
-/* MERDPOS Portal (Alpha) — Inventory DBA stock counting, session draft only. */
+/* MERDPOS Portal (Alpha) — Tobacco Product List stock counting, session draft only. */
 (() => {
   'use strict';
   const root = document.getElementById('countWorkspace');
@@ -48,10 +48,11 @@
     const counted = auto.filter(p => p.count > 0);
     const valid = auto.filter(p => p.ceiling !== null);
     const missing = auto.length - valid.length;
+    const notRanged = valid.filter(p => p.ceiling === 0).length;
     const total = valid.reduce((sum,p) => sum + p.order_quantity, 0);
     $('countedProducts').textContent = String(counted.length);
     $('orderTotal').textContent = String(total);
-    $('ceilingProblems').textContent = missing ? missing + ' cigarettes have no valid ceiling and cannot be calculated.' : 'All listed cigarette ceilings are configured.';
+    $('ceilingProblems').textContent = missing ? missing + ' cigarettes have no valid ceiling and cannot be calculated.' : notRanged + ' tobacco products are not ranged at this store (zero ceiling).';
     const accessories = state.products.filter(p => p.type === 'MANUAL' && p.count > 0);
     $('accessoryTotal').textContent = String(accessories.reduce((sum,p) => sum + p.count, 0));
     $('countedLabel').textContent = state.type === 'AUTO' ? 'Counted cigarettes' : 'Selected accessories';
@@ -91,7 +92,8 @@
       if (state.type === 'AUTO') {
         const ceiling = document.createElement('td');
         ceiling.textContent = units(p.ceiling);
-        if (p.ceiling === null) ceiling.title = 'No configured ceiling — order unavailable';
+        if (p.ceiling === null) ceiling.title = 'Invalid ceiling — order unavailable';
+        else if (p.ceiling === 0) ceiling.title = 'Not stocked at this store — no replenishment';
         tr.append(ceiling);
       }
       const count = document.createElement('td');
@@ -242,7 +244,7 @@
   window.addEventListener('pagehide',()=>{if(state.scanning || state.cameraStarting)stopCamera();});
   window.merdAlphaCountReady = () => state.queue;
   request().then(()=>{render();$('countLoading').hidden=true;root.hidden=false;}).catch(e=>{
-    $('countLoading').textContent='Cannot load Inventory DBA: '+(e.message||'Unknown error');
+    $('countLoading').textContent='Cannot load Tobacco Product List: '+(e.message||'Unknown error');
     $('countLoading').className='order-notice order-error';
     root.hidden=true;
   });
