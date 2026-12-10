@@ -239,4 +239,5 @@ source_switch_20261210:
   source: "Tobacco Product List, Inventory gid 1550236204"
   mapping: "Tobacco=AUTO; Lighters and Tobacco Accessories=MANUAL; MX/ET/DT/RT map to MX/EX/DX/RX ceilings; blanks=0; Check ignored; all 3 code aliases are unit identifiers"
   preserved: "No migration; historical records and nonempty drafts retained; no payroll or Beta runtime change"
-  blocker: "Anonymous Google CSV export HTTP 401; require authorized server read and independent release verification before deployment"
+  preflight: "Namecheap actual PHP CSV parser returned 308 products for all stores, 228 AUTO, 80 MANUAL, positive ceilings 30/35/35/41 and zero invalid. Four runtime files match base SHA. Local PHP/JS lint and fixture tests passed."
+  blocker: "Await canonical release merge and production verification; server CSV read confirmed."
