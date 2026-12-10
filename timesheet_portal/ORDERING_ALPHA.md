@@ -415,3 +415,26 @@ Authorized Windows audit:
 - `C:/Temp/merd-20261123-rt-rerun-verify-current-status.py`
 
 Do not resubmit. The current order is approved and its supplier dispatch status has NOT been checked. Link: `https://app.merdpos.com/timesheet_portal/orders.php`.
+
+## 2026-12-10 — New Marrickville Xpress counts and six accessories, submitted PENDING
+
+The owner supplied fresh MX physical stock counts and six requested accessories (quantity default **1**) and instructed standardization against current Inventory DBA, excluding unmatched/discontinued items, submitting one new genuine non-test MX order as **PENDING for owner approval only**. The live Google Sheet `Inventory DBA`, `Inventory` gid=0, had **194 AUTO and 80 MANUAL** eligible items (274), with 30 active MX ceiling-controlled AUTO products. The authenticated Alpha portal's entire current product catalogue and **all 194 AUTO MX ceilings** were compared with the current Sheet before any portal count entry. The MX draft was empty and there was no existing PENDING or December 10 order; older MX approvals were not modified.
+
+**Owner-standardized mappings:**
+- `Holiday (Red) 2` + `Holiday (Bold) 5` -> `Holiday 20's (Red, Bold)`, one physical count **7** (as previously confirmed Red/Bold alias), MX ceiling 3, order 0.
+- `Parker & Simpson longer lasting Blue 2` + `Original 5` -> `Parker & Simpson 20's Blue`, one physical count **7**; MX ceiling 2, order 0. `Parker & Simpson Blue + Firm Touch` is a separate `Blue+Fresh` item with **blank MX ceiling**, excluded.
+- `Marlboro Blended R` physical **4** -> `Marlboro 20's (Red, Blended R)`, MX ceiling 2, order 0. Separately worded `Marlboro (Red)` physical 1 not silently merged or substituted because exact distinct eligible identity not confirmed; excluded.
+- `Winfield Original Classic` physical 6 -> `Winfield 20's (Blue, Classic)`, MX ceiling 6, order 0.
+- Previously confirmed `Port Royal (Original) RYO` physical 4 -> `Port Royal RYO 30g Rum` MX ceiling 2, order 0.
+- `Rothmans Red RYO` physical 3 unspecified weight; no valid MX-ceiling eligible exact SKU, excluded without guessing pack size.
+- Other physical stock counts matched to active catalogues; no manual accessories treated as physical counts.
+
+**All six MANUAL accessories ordered, 1 purchase unit each:** `RAW Cone Classic 6 per Cone`; `RAW Rolling Paper + Tips 11/4 Size` (Classic small 1¼ with tips, not Black/Organic); `Ventti Super Slim Filters`; `BIC Plain Small`; `BIC Plain Big`; `Ventti 60 Original Papers (5 Pack)` (historically established MX choice for shorthand “Venti paper”).
+
+**Five exclusions:** Parker & Simpson Blue+Fresh (blank MX ceiling); Marlboro Red distinct from Blended R (unmatched); Horizon Blue RYO 25g (blank ceiling); The OX Dark Blend RYO 30g (blank ceiling); Rothmans Red RYO unspecified size (unmatched). No discontinued ceilings restored.
+
+**Six eligible AUTO SKUs absent from stock list** were replenished from zero, following existing portal policy: `Champion RYO 30g (Ruby, Distinct)` 2; `Chesterfield 20's (Blue, Original B)` 2; `Pall Mall 20's (Blue, Classic)` 2; `Pall Mall 20's Gold` 2; `Pall Mall 20's (Red, Bold)` 2; `Parker & Simpson 20's (Gold, Regular)` 2. **12 uncounted units**, which owner should review for overstock. Positive counted tobacco lines: PS 20's Blue Original 2 and Winfield 20's Gold Sun 1. Accessories 6. **Total 14 lines / 21 units**.
+
+**Submitted authentic non-test MX order `ORD-20261210-EE481E38E8`, 14 lines / 21 units / 6 MANUAL accessories.** The script verified all **30** matched source counts, excluded SKUs, active uncounted items and calculated totals before a **single** submit. Independent read-only verification proved order **PENDING**, test flag false, and new MX draft empty. Older approvals `ORD-20261201-1E635AABF5` and `ORD-20261123-BDC76DF839` remain approved and unchanged. The assistant performed **no SUPER approval or supplier dispatch**.
+
+Authorized Windows artifacts: `C:/Temp/MERDPOS_20261210_MX_RECONCILIATION.json`, `C:/Temp/MERDPOS_20261210_MX_PENDING_RECEIPT.json`, `C:/Temp/merd-20261210-mx-submit-pending-once.py`, `C:/Temp/merd-20261210-mx-independent-final.py`. Do not resubmit this order. Owner review/approval: `https://app.merdpos.com/timesheet_portal/orders.php`.
