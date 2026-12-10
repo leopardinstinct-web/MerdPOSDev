@@ -1,4 +1,4 @@
-"""Local read-only Inventory DBA browser smoke. Requires Python Playwright/Chromium."""
+"""Local read-only Tobacco Product List browser smoke. Requires Python Playwright/Chromium."""
 from pathlib import Path
 import os, shutil, subprocess, tempfile, time, socket, certifi
 from playwright.sync_api import sync_playwright

@@ -1,5 +1,13 @@
 # MERDPOS Portal (Alpha) — Cigarette Orders
 
+## 2026-12-10 — New authoritative catalogue (owner confirmed)
+
+- New orders read **Tobacco Product List**, Inventory gid 1550236204; this supersedes all historical Inventory DBA references below for fresh drafts. Ignore Check. Category Tobacco maps to AUTO stock-in-hand; Lighters and Tobacco Accessories map to MANUAL explicit order quantities. Code_1/2/3 are interchangeable unit aliases; no carton conversion for this sheet.
+- MX/ET/DT/RT map to MX_Ceilings/EX_Ceilings/DX_Ceilings/RX_Ceilings respectively. Blank ceiling = 0, not ranged, no automatic replenishment; invalid nonblank ceiling is excluded. Keep max(0, ceiling - count).
+- Keep historical orders and in-progress nonempty snapshots intact; fresh/empty drafts load the new source. No database or sheet migration. Existing historical carton snapshots remain readable.
+- Release blocked until the production PHP read path can access the new sheet: unauthenticated export returned HTTP 401 in preflight. Do not deploy until read access is verified.
+
+
 ## Product-owner decisions (2026-10-28)
 
 - Rename the production Timesheet Portal **MERDPOS Portal (Alpha)** at https://app.merdpos.com/timesheet_portal/.

@@ -27,9 +27,17 @@ if ($method === 'POST') {
 try {
     // Pin the reference catalogue for this draft's login session. Changes to
     // Google Sheet names/aliases/ceilings must never silently detach counts.
-    if (!isset($_SESSION['order_draft_catalogue'][$store])) {
+    $previous = $_SESSION['order_draft_catalogue'][$store] ?? null;
+    $previousCounts = $_SESSION['order_draft_counts'][$store] ?? [];
+    $hasCounts = !empty(array_filter($previousCounts['AUTO'] ?? []))
+        || !empty(array_filter($previousCounts['MANUAL'] ?? []));
+    // Refresh empty legacy drafts, but never discard an in-progress count or pending-order edit.
+    $refreshEmpty = is_array($previous) && ($previous['source'] ?? null) !== ORDER_INVENTORY_SPREADSHEET_ID
+        && !$hasCounts && empty($_SESSION['order_draft_edit'][$store]);
+    if ($previous === null || $refreshEmpty) {
         $_SESSION['order_draft_catalogue'][$store] = [
             'products' => order_catalog($store),
+            'source' => ORDER_INVENTORY_SPREADSHEET_ID,
             'captured_at' => gmdate('c')
         ];
     }
@@ -113,5 +121,5 @@ try {
     json_response(['success' => false, 'error' => $e->getMessage()], 422);
 } catch (Throwable $e) {
     error_log('MERDPOS Alpha Inventory order-count error: ' . $e->getMessage());
-    json_response(['success' => false, 'error' => 'Could not load the Inventory DBA catalogue. Check the published sheet and try again.'], 503);
+    json_response(['success' => false, 'error' => 'Could not load the Tobacco Product List catalogue. Check the published sheet and try again.'], 503);
 }

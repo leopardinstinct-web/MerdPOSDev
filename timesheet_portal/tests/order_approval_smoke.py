@@ -43,7 +43,7 @@ def main():
    code,_=user.post('orders.php',{'csrf_token':token,'store_code':'MX'})
    ok(code==200,'user selects MX store')
    status,body=user.get('api/order_count.php')
-   ok(status==200,'live Inventory DBA catalogue loaded')
+   ok(status==200,'live Tobacco Product List catalogue loaded')
    catalog=json.loads(body)
    print('CEILING_MISSING',sum(1 for p in catalog['products'] if p['type']=='AUTO' and p['ceiling'] is None),flush=True)
    check_auto=next(p for p in catalog['products'] if p['type']=='AUTO' and p['name']=="B & H 20's (Classic, Blue)")
