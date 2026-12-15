@@ -505,3 +505,23 @@ Authorized Windows audit:
 - `C:/Temp/merd-20261216-et-independent-verify.py`
 
 Do not resubmit this order. Owner review/approval only.
+
+## 2026-12-16 — MX QA TEST order with clarified Marlboro and B&H mappings
+
+Owner clarified two material standardization points for the new MX cycle: staff `Marlboro Red + Firm Filter` is to be standardized to `Marlboro 20's (Red, Blended R)`, and `Benson and Hedges — 1` means `B & H 20's (Classic, Blue)`. This makes Marlboro Blended Red physical stock **3** total (2+1), ceiling 2, order 0; B&H Classic Blue physical stock **1**, ceiling 4, order **3**.
+
+Current canonical `Tobacco Product List` (id `14WK0DF8zWMMimq7GNSy_krGG7HuG_yaEXovNBXCbk7Q`, Inventory gid `1550236204`) remained 308 products with 30 active MX tobacco ceilings. The full standardized MX input produced **15 lines / 29 units / 4 manual accessories**. The four MANUAL accessory requests were `RAW Classic Kingsize + Tips`, `RAW Classic Kingsize`, `BIC Plain Small`, and `BIC Plain Big`, one each.
+
+Four staff products were recognized but excluded because MX ceiling is blank: `Parker & Simpson 20's Blue+Fresh`, `Horizon RYO 25g Blue`, `The OX Dark Blend RYO 30g`, and `Rothmans RYO 25g Red`. The sole active MX SKU absent from staff counts was `Winfield 20's (Blue, Classic)`, replenished from assumed zero to **6** under the established portal rule.
+
+Live MX preflight showed empty draft, current 228 AUTO + 80 MANUAL catalogue, existing older non-test PENDING `ORD-20261210-EE481E38E8`, and no existing QA PENDING order. Per owner instruction, the assistant preserved that older non-test order untouched and created a **separate QA TEST** cycle. All 33 matched physical/accessory entries were entered, portal preview was verified at exactly **15 lines / 29 units / 4 accessories**, `#testOrder` was explicitly selected with label `QA TEST ORDER — not for supplier`, and the record was submitted once with test flag enabled.
+
+**New order `ORD-20261215-05E731A1C8` — PENDING, QA TEST=true, 15 lines / 29 units / 4 accessories.** Independent read-only verification confirmed that exact status and that older `ORD-20261210-EE481E38E8` remained non-test PENDING and unchanged. No approval or supplier action occurred.
+
+Audit artifacts:
+- `C:/Temp/MERDPOS_20261216_MX_QA_TEST_PLAN.json`
+- `C:/Temp/MERDPOS_20261216_MX_QA_TEST_PENDING_RECEIPT.json`
+- `C:/Temp/merd-20261216-mx-submit-qa-test-pending-once.py`
+- `C:/Temp/merd-20261216-mx-independent-verify.py`
+
+Do not resubmit this QA order.
