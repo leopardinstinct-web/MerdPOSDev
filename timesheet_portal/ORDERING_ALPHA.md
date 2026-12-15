@@ -525,3 +525,31 @@ Audit artifacts:
 - `C:/Temp/merd-20261216-mx-independent-verify.py`
 
 Do not resubmit this QA order.
+
+## 2026-12-16 — Double Bay DX QA TEST order from staff counts + photo accessories
+
+Owner supplied a fresh Double Bay / DX stock-at-hand list plus a photo and instructed the assistant to take accessory requirements from the photo. The exact uploaded image was inspected. Six distinct accessory SKUs were identified and standardized at default requested quantity **1 each**:
+- `RAW Classic Kingsize`
+- `OCB Premium 1 1/4 with Tips`
+- `BIC Plain Small` (green mini)
+- `BIC Assorted Graphics Big` (skull graphic)
+- `Clipper Round Large Graphics Flame Lighter` (graphic round Clipper)
+- `Ventti Regular Filters` (red “100 filter tips” bag)
+
+Fresh canonical source was `Tobacco Product List`, spreadsheet `14WK0DF8zWMMimq7GNSy_krGG7HuG_yaEXovNBXCbk7Q`, Inventory gid `1550236204`, 308 products / 35 active DX tobacco ceilings. Staff aliases were standardized and duplicates merged: Parker & Simpson “longer lasting blue” 2 + “original” 3 -> `Parker & Simpson 20's Blue` physical **5**; Holiday Bold Red 3 + Bold 4 -> `Holiday 20's (Red, Bold)` physical **7**; Winfield Signature Sun Gold 30g 2 + Signature Sun 30g 4 -> `Winfield RYO 30g Signature Gold` physical **6**. Other established aliases applied.
+
+Three recognized source products were excluded for blank DX ceilings: `Rothmans 20's Signature Red` stock1 (staff “Signature Bold”), `Wee Willem Regular 10's` stock1, `JPS RYO 30g Original` stock4. Two source descriptions had no exact current SKU and were excluded without substitution: `JPS regular 30g` stock6 and `Choice original blue 30g` stock3 (only 15g Choice products exist in current list).
+
+Three active DX products were absent from staff counts and therefore replenished from assumed zero under the established Alpha rule: `Champion RYO 30g (Ruby, Distinct)` **4**, `Holiday 20's (Gold, Sun)` **3**, `Pall Mall 20's (Blue, Classic)` **2** — **9 units** total. Positive counted replenishment contributed 24 units and photo accessories 6 units, yielding **21 order lines / 39 units / 6 MANUAL accessory lines**.
+
+Authenticated live DT portal preflight: empty draft; 228 AUTO + 80 MANUAL; no QA PENDING order. Two older non-test PENDING records existed: `ORD-20261201-21B9DA06D2` and `ORD-20261201-5169AE12C9`. They were deliberately preserved untouched. All 38 current matched physical/accessory entries were entered, preview independently validated at 21 lines / 39 units / 6 accessories, and the `QA TEST ORDER — not for supplier` checkbox was explicitly selected.
+
+**New QA TEST order `ORD-20261215-12BAA00A68` — PENDING, QA TEST=true, 21 lines / 39 units / 6 accessories.** Independent read-only verification confirmed the new order remains PENDING and both older non-test PENDING records remain unchanged. No approval or supplier dispatch occurred.
+
+Audit artifacts:
+- `C:/Temp/MERDPOS_20261216_DT_QA_TEST_PLAN.json`
+- `C:/Temp/MERDPOS_20261216_DT_QA_TEST_PENDING_RECEIPT.json`
+- `C:/Temp/merd-20261216-dt-submit-qa-test-pending-once.py`
+- `C:/Temp/merd-20261216-dt-independent-verify.py`
+
+Do not resubmit this QA order.
