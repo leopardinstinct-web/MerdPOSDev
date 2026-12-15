@@ -446,3 +446,30 @@ The owner supplied fresh MX physical stock counts and six requested accessories 
 **Submitted authentic non-test MX order `ORD-20261210-EE481E38E8`, 14 lines / 21 units / 6 MANUAL accessories.** The script verified all **30** matched source counts, excluded SKUs, active uncounted items and calculated totals before a **single** submit. Independent read-only verification proved order **PENDING**, test flag false, and new MX draft empty. Older approvals `ORD-20261201-1E635AABF5` and `ORD-20261123-BDC76DF839` remain approved and unchanged. The assistant performed **no SUPER approval or supplier dispatch**.
 
 Authorized Windows artifacts: `C:/Temp/MERDPOS_20261210_MX_RECONCILIATION.json`, `C:/Temp/MERDPOS_20261210_MX_PENDING_RECEIPT.json`, `C:/Temp/merd-20261210-mx-submit-pending-once.py`, `C:/Temp/merd-20261210-mx-independent-final.py`. Do not resubmit this order. Owner review/approval: `https://app.merdpos.com/timesheet_portal/orders.php`.
+
+## 2026-12-16 — EX/ET Enmore stock list standardized; portal not accessed
+
+User provided Enmore Xpress ("EX", portal code `ET`) physical stock list, 31 original entries / 30 unique canonical SKUs (Parker & Simpson Regular 2 + Gold 1 were combined as `Parker & Simpson 20's (Gold, Regular)` stock **3**). No accessories requested. Checked live canonical `Tobacco Product List` spreadsheet `14WK0DF8zWMMimq7GNSy_krGG7HuG_yaEXovNBXCbk7Q`, `Inventory` gid `1550236204`, source headers `Check, Category, Name, Code_1, Code_2, Code_3, MX_Ceilings, EX_Ceilings, DX_Ceilings, RX_Ceilings`, current 308 products / 35 active EX ceilings. Compared `EX_Ceilings` against legacy Inventory DBA `ET_Ceilings` for matching SKUs, **no differences**. All 30 matched staff products have active EX ceilings; no unmatched source entries.
+
+**Order projection 15 lines / 30 units** under the unchanged rule `max(0, EX ceiling - physical count)`, with missing eligible products assumed zero (12 units). Positive replenishment from actual stock counts (10 lines / 18 units):
+- Chesterfield 20's (Gold, Regular G): on hand 1, ceiling 2, order **1**
+- JPS 20's Original: 5, ceiling 8, order **3**
+- JPS 20's Red (staff "Virginia"): 6, ceiling 8, order **2**
+- Winfield 20's (Gold, Sun): 4, ceiling 6, order **2**
+- Parker & Simpson 20's Blue (staff "longer lasting blue"): 1, ceiling 2, order **1**
+- Rothmans 20's Crush Blue: 1, ceiling 4, order **3**
+- Champion RYO 30g (Ruby, Distinct): 2, ceiling 4, order **2**
+- Winfield RYO 30g Signature Gold: 1, ceiling 2, order **1**
+- Winfield RYO 30g (Blue, Classic Blue): 1, ceiling 3, order **2**
+- Riverstone RYO 30g: 1, ceiling 2, order **1**
+
+Five active EX SKUs missing from staff list (current portal convention assumes stock zero) account for 12 units and should be reviewed for overstock:
+- Chesterfield 20's (Blue, Original B) **3**
+- Holiday 20's (Blue, Classic) **2**
+- Holiday 20's (Gold, Sun) **2**
+- JPS RYO 25g Red **3**
+- Rothmans 20's Signature (Gold, Sun) **2**
+
+All remaining confirmed stock entries replenish zero. No user accessories requested.
+
+**Portal step blocked, not performed.** RDC device `d01d43f4-7121-42ed-805d-e33a039d8f1b` ("Dr-Imran-Danish-Sheikh-HP") was OFFLINE at read-only preflight (last seen 109 hours earlier), and alternate device was offline as well. No authenticated live Alpha portal session was available to inspect current EX draft/history or submit order. **Do not claim PENDING status or invent order ID. No portal writes, approval or dispatch occurred.** At next authorized session, refresh source ceilings, independently inspect store ET draft/history to prevent duplicates, verify current portal catalogue parity with canonical list, and only create one requested order if permitted.
