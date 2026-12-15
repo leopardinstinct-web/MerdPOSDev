@@ -485,3 +485,23 @@ The canonical `Tobacco Product List` Google Sheet (id `14WK0DF8zWMMimq7GNSy_krGG
 **Portal write STOPPED at read-only verification gate:** Browser is a live `Manual Order — Live Order Sheet`, and history includes genuine orders and QA TEST orders, but no independent sandbox-isolation signal was verified. Under project file `AGENT 3 — MERDPOS inventory reconciliation and sandbox testing` instructions, authentication does not constitute proof of isolated sandbox; do not make real procurement records unless isolation is independently verified. Consequently **no physical counts were entered and NO PENDING order was created**, despite full reconciliation. Do not claim submission or invent an order ID. Existing ET draft remains empty. Owner may review manually in portal.
 
 Authorized Windows read-only work products: `C:/Temp/MERDPOS_20261216_ET_CURRENT_SOURCE_RECONCILIATION.json` (older snapshot), `C:/Temp/MERDPOS_20261216_ET_LIVE_SOURCE_FINAL.json`, `C:/Temp/MERDPOS_20261216_ET_RECALCULATED_READONLY.json`; comparison script `C:/Temp/merd-20261216-et-verify-final-readonly.py`.
+
+## 2026-12-16 — Enmore QA TEST order submitted PENDING
+
+Owner explicitly instructed that the portal's **`QA TEST ORDER — not for supplier`** checkbox should be selected so the Enmore EX/ET reconciliation could be submitted safely for review. Current live source was re-read from the canonical `Tobacco Product List` (spreadsheet `14WK0DF8zWMMimq7GNSy_krGG7HuG_yaEXovNBXCbk7Q`, Inventory gid `1550236204`) and remained **13 order lines / 23 units**, with 30 unique staff-counted products, no exclusions, no accessories, and four active uncounted products contributing 9 units: Chesterfield Original Blue20 3, Holiday Classic20 2, Holiday Sun20 2, Rothmans Signature Sun20 2.
+
+Authenticated Alpha ET portal preflight showed an empty draft, no existing PENDING order, catalogue **228 AUTO + 80 MANUAL = 308 products**, and one older approved QA test order `ORD-20261210-41A75FB8E8`. Full canonical product-name/type/ceiling parity was verified (blank AUTO source ceilings correspond to portal zero ceilings; MANUAL accessory ceilings are null).
+
+The assistant entered all **30 physical stock counts**, verified the live portal preview at exactly **13 lines / 23 units / 0 accessories**, explicitly selected the DOM checkbox `#testOrder` (label `QA TEST ORDER — not for supplier`), and submitted once with `test_order=1`. New genuine portal record:
+
+**`ORD-20261215-261E80D063` — QA TEST=true, status PENDING, 13 lines / 23 units, no accessories.**
+
+An independent read-only history check confirmed that exact order remains **PENDING**, `isTest=true`, editable/deletable, and the active ET draft reset to zero. No approval, supplier dispatch, or modification of the older approved QA record occurred.
+
+Authorized Windows audit:
+- `C:/Temp/MERDPOS_20261216_ET_QA_TEST_PLAN.json`
+- `C:/Temp/MERDPOS_20261216_ET_QA_TEST_PENDING_RECEIPT.json`
+- `C:/Temp/merd-20261216-et-submit-qa-test-pending-once.py`
+- `C:/Temp/merd-20261216-et-independent-verify.py`
+
+Do not resubmit this order. Owner review/approval only.
